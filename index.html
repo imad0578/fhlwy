@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>سين جيم فهلوي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  color:#fff;
+  background:
+    linear-gradient(to bottom,rgba(0,0,0,.75),rgba(0,0,0,.75)),
+    url("https://i.imgur.com/BkFw5gP.jpeg") center/cover fixed;
+}
+.made-with-love{
+  position:fixed;
+  bottom:10px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:14px;
+  color:#fff;
+  opacity:0.7;
+  pointer-events:none;
+}
+
+/* ===== TITLE ===== */
+.main-title{
+  text-align:center;
+  margin:60px 0 40px;
+  font-size:48px;
+  font-weight:900;
+}
+.white{color:#fff}
+.red{color:#ff2b2b}
+
+/* ===== CATEGORIES ===== */
+.section{padding:40px 20px 100px}
+.section-title{text-align:center;font-size:28px;margin-bottom:40px}
+
+.categories-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  max-width:1200px;
+  margin:auto;
+}
+.category-card{
+  height:190px;
+  border-radius:16px;
+  overflow:hidden;
+  cursor:pointer;
+  position:relative;
+  transition:.3s;
+  box-shadow:0 0 25px #000;
+}
+.category-card:hover{transform:scale(1.05)}
+.category-card img{width:100%;height:100%;object-fit:cover}
+.category-overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:15px;
+  background:linear-gradient(to top,rgba(0,0,0,.85),transparent);
+  font-size:20px;font-weight:bold;
+}
+
+/* ===== QUIZ ===== */
+.game-screen{
+  display:none;
+  max-width:750px;
+  margin:auto;
+  padding:120px 20px;
+  text-align:center;
+}
+.game-screen.active{display:block}
+
+.timer{font-size:26px;margin-bottom:8px}
+
+/* ===== TIME BAR ===== */
+.time-bar{
+  width:100%;
+  height:10px;
+  background:#333;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+.time-fill{
+  height:100%;
+  width:100%;
+  background:#ff2b2b;
+  transition:width 1s linear;
+}
+
+.score{margin-bottom:20px}
+
+.answers.show{animation:slideUp .4s ease}
+.answers.hide{animation:fadeOut .3s ease}
+
+.answer-btn{
+  width:100%;
+  padding:15px;
+  margin:10px 0;
+  font-size:18px;
+  background:#1e1e1e;
+  border:2px solid #444;
+  color:#fff;
+  border-radius:10px;
+  cursor:pointer;
+}
+.answer-btn.correct{background:#0f5132;border-color:#198754}
+.answer-btn.wrong{background:#842029;border-color:#dc3545}
+.answer-btn:disabled{opacity:.85;cursor:not-allowed}
+
+.next-btn{
+  display:none;
+  margin-top:20px;
+  padding:15px;
+  width:100%;
+  font-size:18px;
+  background:#ff2b2b;
+  border:none;
+  color:#fff;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeOut{
+  from{opacity:1}
+  to{opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+  <div class="made-with-love">
+    لا تنسونا بالدعاء للوالد بالشفاء 🤍
+  </div>
+  
+<!-- ===== MAIN ===== -->
+<div id="mainScreen" class="section">
+  <div class="main-title">
+    <span class="white">سين جيم</span>
+    <span class="red"> فهلوي</span>
+  </div>
+
+  <h2 class="section-title">اختر الفئة</h2>
+  <div class="categories-grid" id="categoriesGrid"></div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="quizScreen" class="game-screen">
+  <div class="timer" id="timer">15</div>
+
+  <div class="time-bar">
+    <div class="time-fill" id="timeFill"></div>
+  </div>
+
+  <div class="score" id="score">النقاط: 0</div>
+  <h2 id="questionText"></h2>
+  <div id="answersGrid" class="answers"></div>
+  <button id="nextBtn" class="next-btn" onclick="nextQuestion()">السؤال التالي</button>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+const categories = [
+
+/* ===================== عناب ===================== */
+{
+  id:"anab",
+  title:"عناب",
+  image:"images/image1.jfif",
+  questions:[
+    {q:"من الأشخاص الذين ساعدوا عناب في خطة تزييف موته؟",
+     correct:"ابو كيان - فهد بن سعود - ابو سويقر - سول - مرتاح",
+     options:[
+      "ابو كيان - فهد بن سعود - ابو سويقر - سول - مرتاح",
+      "مصعب الحارثي - عقاب - فهد",
+      "سياف عبيد - كاظم مطر",
+      "المجهول - كلاش - غيث"
+     ]},
+    {q:"ما المدن التي احتلها عناب؟",correct:"ريسبكت كاملة",
+     options:["ريسبكت كاملة","بوليتو","ساندي شورز","لوس سانتوس فقط"]},
+    {q:"قبل سنتين تقريباً العصابات وين كانوا يجتمعون؟",correct:"في قصر البلس",
+     options:["في قصر البلس","في المطار","في بوليتو","في الجزيرة"]},
+    {q:"أين مقر حزب الجبل؟",correct:"قمة خاروش",
+     options:["قمة خاروش","قصر البلس","بوليتو","ساندي"]},
+    {q:"ماهي عقدة عناب من كافح؟",correct:"الار بي جي",
+     options:["الار بي جي","سي فور","القنص","القنبلة"]},
+    {q:"عناب كان وزيراً لأي وزارة؟",correct:"وزارة الدفاع",
+     options:["وزارة الدفاع","وزارة الداخلية","وزارة الصحة","وزارة العدل"]},
+    {q:"عناب احتل لوس سانتوس مع شخص من هو؟",correct:"مصعب الحارثي",
+     options:["مصعب الحارثي","فهد","عقاب","سياف عبيد"]},
+    {q:"أين دُفن عناب؟",correct:"في المجاري",
+     options:["في المجاري","في الصحراء","في الجبل","في البحر"]},
+    {q:"ما هي سيارة عناب؟",correct:"روز رايز",
+     options:["روز رايز","لامبورغيني","مرسيدس","بنتلي"]},
+    {q:"المجهول أعطى عناب هدية، ما هي؟",correct:"سيارة روز رايز",
+     options:["سيارة روز رايز","سلاح","فلوس","بيت"]},
+    {q:"ماهي الكلمة المشهورة لعناب؟",correct:"حبيب بابي",
+     options:["حبيب بابي","جاهزين","خلصنا","تمام"]},
+    {q:"أين كان عناب ورجاله محتجزين؟",correct:"في الجزيرة",
+     options:["في الجزيرة","في السجن","في بوليتو","في المطار"]},
+    {q:"من كان قاضي محكمة عناب وآمر في إعدامه؟",correct:"مصعب الحارثي",
+     options:["مصعب الحارثي","عقاب","فهد","سياف"]},
+    {q:"متى ظهر المجهول في بث فهلوي؟",correct:"6 أغسطس 2023",
+     options:["6 أغسطس 2023","1 يناير 2023","10 سبتمبر 2023","15 يوليو 2023"]},
+    {q:"متى كانت بداية البخاخات؟",correct:"17 سبتمبر 2023",
+     options:["17 سبتمبر 2023","1 أغسطس 2023","10 أكتوبر 2023","25 سبتمبر 2023"]},
+    {q:"أول عصابة أو حزب دخل إليه عناب؟",correct:"حزب الدعثة",
+     options:["حزب الدعثة","حزب الجبل","حزب المعارضة","حزب النهضة"]},
+    {q:"متى كانت أول مسكة لعناب قبل إعدامه؟",correct:"31 ديسمبر 2023",
+     options:["31 ديسمبر 2023","1 يناير 2024","20 ديسمبر 2023","15 ديسمبر 2023"]},
+    {q:"متى إعدام عناب؟",correct:"15 سبتمبر 2024",
+     options:["15 سبتمبر 2024","10 سبتمبر 2024","20 سبتمبر 2024","1 أكتوبر 2024"]},
+    {q:"كم مدرعة كانت ورا عناب لحظة إعدامه؟",correct:"واحدة",
+     options:["واحدة","اثنتين","ثلاث","ولا وحدة"]}
+  ]
+},
+
+/* ===================== الأسئلة العامة ===================== */
+{
+  id:"general",
+  title:"الأسئلة العامة",
+  image:"images/logo.png",
+  questions:[
+    {q:"فهلوي وين يسكن في مصر؟",correct:"الإسكندرية",
+     options:["الإسكندرية","القاهرة","الجيزة","بورسعيد"]},
+    {q:"من كان نائب عناب؟",correct:"فهد",
+     options:["فهد","عقاب","مصعب","سياف"]},
+    {q:"بأي لبس انعدم عناب؟",correct:"لبس حزب الجبل",
+     options:["لبس حزب الجبل","لبس الشرطة","لبس مدني","لبس عسكري"]},
+    {q:"عناب كان مسؤول إيش؟",correct:"مسؤول العصابات",
+     options:["مسؤول العصابات","مسؤول الأمن","مسؤول الشرطة","مسؤول الدولة"]},
+    {q:"ما اسم حزب عناب؟",correct:"حزب الجبل",
+     options:["حزب الجبل","حزب الدعثة","حزب النهضة","حزب المعارضة"]},
+    {q:"من آخر شخص اتصل على عناب؟",correct:"كلاش",
+     options:["كلاش","فهد","المجهول","عقاب"]},
+    {q:"ما اسم عناب الحقيقي؟",correct:"شعبولا الحكيم",
+     options:["شعبولا الحكيم","فريد المنشاوي","زين العطار","كاظم مطر"]},
+    {q:"من أول شخص أطلق النار على عناب لحظة إعدامه؟",correct:"عقاب المخلوط",
+     options:["عقاب المخلوط","مصعب الحارثي","فهد","سياف"]},
+    {q:"فهلوي تنكر بأي وظيفة في مهمة التجسس؟",correct:"رجل نظافة",
+     options:["رجل نظافة","عامل أمن","سائق","ممرض"]},
+    {q:"عدد شخصيات فهلوي بالترتيب؟",
+     correct:"شعبولا الحكيم - فهلوي الاسكندراني - كاظم مطر - زين العطار - محمود مصطفى",
+     options:[
+      "شعبولا الحكيم - فهلوي الاسكندراني - كاظم مطر - زين العطار - محمود مصطفى",
+      "عناب - فهلوي - كاظم",
+      "زين - محمود - فهد",
+      "كاظم - زين - عناب"
+     ]},
+    {q:"ما اسم شخصية فهلوي في ريد ديد؟",correct:"أبا فهلوي",
+     options:["أبا فهلوي","فهلوي الكبير","جدو فهلوي","الزعيم"]},
+    {q:"من خطفوا فهلوي أول ما دخل ريسبكت؟",
+     correct:"ريان العمدة - هوك - غيث (البعبع)",
+     options:[
+      "ريان العمدة - هوك - غيث (البعبع)",
+      "عقاب - فهد",
+      "المجهول - كلاش",
+      "مصعب - سياف"
+     ]},
+    {q:"ما المهمة السرية التي قدمها المجهول لعناب؟",
+     correct:"التجسس على مركز الشرطة",
+     options:[
+      "التجسس على مركز الشرطة",
+      "سرقة بنك",
+      "اغتيال شخصية",
+      "تهريب أسلحة"
+     ]}
+  ]
+},
+/* ===================== فهلوي ===================== */
+{
+  id:"fahlawi",
+  title:"فهلوي",
+  image:"images/image3.png",
+  questions:[
+    {
+      q:"قبل كم عام كان أول فيديو لفهلوي وكم عدد المشاهدات؟",
+      correct:"قبل 4 سنوات، 72 ألف مشاهدة تقريباً",
+      options:[
+        "قبل 4 سنوات، 72 ألف مشاهدة تقريباً",
+        "قبل 3 سنوات، 100 ألف مشاهدة",
+        "قبل 5 سنوات، 50 ألف مشاهدة",
+        "قبل سنتين، 30 ألف مشاهدة"
+      ]
+    },
+    {
+      q:"أين كانت وظيفة فهلوي أول ما دخل ريسبكت؟",
+      correct:"في الدجاج",
+      options:[
+        "في الدجاج",
+        "في المطعم",
+        "في البقالة",
+        "في الميكانيكي"
+      ]
+    },
+    {
+      q:"ما السيرفر الذي دخله فهلوي غير ريسبكت؟",
+      correct:"gta5grand.com",
+      options:[
+        "gta5grand.com",
+        "gtarp.net",
+        "fivem.com",
+        "gtaworld.com"
+      ]
+    },
+    {
+      q:"ما ألوان أول شعار لفهلوي؟",
+      correct:"ذهبي وأبيض",
+      options:[
+        "ذهبي وأبيض",
+        "أحمر وأسود",
+        "أزرق وأبيض",
+        "أخضر وذهبي"
+      ]
+    },
+    {
+      q:"ما اللقب المشتهر لفهلوي؟",
+      correct:"جدو فهلوي",
+      options:[
+        "جدو فهلوي",
+        "الزعيم",
+        "الكبير",
+        "المعلم"
+      ]
+    },
+    {
+      q:"كم عمر فهلوي؟",
+      correct:"100",
+      options:[
+        "100",
+        "30",
+        "25",
+        "40"
+      ]
+    }
+  ]
+},
+
+/* ===================== كاظم مطر ===================== */
+{
+  id:"kazem",
+  title:"كاظم مطر",
+  image:"images/image4.jpg",
+  questions:[
+    {
+      q:"من الذي أعدم كاظم مطر؟",
+      correct:"الكبير أو مفرح برمحم",
+      options:[
+        "الكبير أو مفرح برمحم",
+        "عقاب المخلوط",
+        "محمد السودري",
+        "فهد بن سعود"
+      ]
+    },
+    {
+      q:"من كان أخ كاظم مطر؟",
+      correct:"فرعون",
+      options:[
+        "فرعون",
+        "المجهول",
+        "سياف",
+        "دغش"
+      ]
+    },
+    {
+      q:"ما الاسم المستعار لكاظم مطر؟",
+      correct:"عراب",
+      options:[
+        "عراب",
+        "الحكيم",
+        "البعبع",
+        "الزعيم"
+      ]
+    },
+    {
+      q:"من هو أب كاظم مطر؟",
+      correct:"المنشاوي",
+      options:[
+        "المنشاوي",
+        "فارس ثروت",
+        "محمد السودري",
+        "سياف عبيد"
+      ]
+    },
+    {
+      q:"ما اسم كاظم مطر الحقيقي؟",
+      correct:"فريد المنشاوي",
+      options:[
+        "فريد المنشاوي",
+        "أحمد الحارثي",
+        "محمد السودري",
+        "خالد العمدة"
+      ]
+    },
+    {
+      q:"من الذي سرق ورث كاظم مطر؟",
+      correct:"مفرح برمحم",
+      options:[
+        "مفرح برمحم",
+        "المجهول",
+        "عقاب",
+        "فهد"
+      ]
+    },
+    {
+      q:"متى تم إعدام عراب؟",
+      correct:"الثلاثاء 21 أكتوبر",
+      options:[
+        "الثلاثاء 21 أكتوبر",
+        "الأحد 15 سبتمبر",
+        "الجمعة 6 أغسطس",
+        "السبت 10 نوفمبر"
+      ]
+    }
+  ]
+},
+
+/* ===================== زين العطار ===================== */
+{
+  id:"zain",
+  title:"زين العطار",
+  image:"images/image5.jfif",
+  questions:[
+    {
+      q:"من هو نائب فارس ثروت في حزب المعارضة؟",
+      correct:"أبو محمد (فتحي المنوفي)",
+      options:[
+        "أبو محمد (فتحي المنوفي)",
+        "سياف عبيد",
+        "محمد السودري",
+        "زين العطار"
+      ]
+    },
+    {
+      q:"سياف أعطى مهمة لزين العطار ما هي؟",
+      correct:"حزب المعارضة لمعارضة كافح",
+      options:[
+        "حزب المعارضة لمعارضة كافح",
+        "التجسس على الشرطة",
+        "اغتيال عناب",
+        "سرقة البنك"
+      ]
+    },
+    {
+      q:"من الذي عالج زين العطار من الانفصام؟",
+      correct:"سيف عبيد",
+      options:[
+        "سيف عبيد",
+        "محمد السودري",
+        "فارس ثروت",
+        "أبو محمد"
+      ]
+    },
+    {
+      q:"من الشخص الذي أعطى زين العطار مهمة حزب المعارضة؟",
+      correct:"سياف عبيد",
+      options:[
+        "سياف عبيد",
+        "المجهول",
+        "فارس ثروت",
+        "محمد السودري"
+      ]
+    }
+  ]
+},
+
+/* ===================== فهلوي الاسكندراني ===================== */
+{
+  id:"iskandarani",
+  title:"فهلوي الاسكندراني",
+  image:"images/image6.png",
+  questions:[
+    {
+      q:"ما كان يشتغل فهلوي الاسكندراني؟",
+      correct:"شرطي",
+      options:["شرطي","مجرم","تاجر","ميكانيكي"]
+    },
+    {
+      q:"فهلوي كان ينتقم من مين؟",
+      correct:"المجهول",
+      options:["المجهول","عناب","كلاش","عقاب"]
+    },
+    {
+      q:"من الذي درّب فهلوي في تقديم الشرطة؟",
+      correct:"عقاب - فهد",
+      options:[
+        "عقاب - فهد",
+        "كلاش - دغش",
+        "المجهول - سياف",
+        "محمد السودري - سول"
+      ]
+    },
+    {
+      q:"هل فهلوي غدر في الشرطة؟",
+      correct:"نعم",
+      options:["نعم","لا","لم يثبت","غير معروف"]
+    },
+    {
+      q:"فهلوي كان يسوي مهمة أندر كفر من كان رئيسه؟",
+      correct:"محمد السودري",
+      options:[
+        "محمد السودري",
+        "فارس ثروت",
+        "سياف عبيد",
+        "المجهول"
+      ]
+    }
+  ]
+},
+
+/* ===================== محمود مصطفى ===================== */
+{
+  id:"mahmoud",
+  title:"محمود مصطفى",
+  image:"images/image7.jpg",
+  questions:[
+    {
+      q:"محمود مصطفى ايش كان وظيفته؟",
+      correct:"حاكم",
+      options:["حاكم","قائد عسكري","وزير","تاجر"]
+    },
+    {
+      q:"محمود مصطفى كان حاكماً لأي دولة؟",
+      correct:"بوليتو",
+      options:["بوليتو","ريسبكت","ساندي","تشلياد"]
+    },
+    {
+      q:"بأي زمن كانت شخصية محمود مصطفى؟",
+      correct:"زمن دربحة الدرابح",
+      options:[
+        "زمن دربحة الدرابح",
+        "زمن العصابات",
+        "الزمن الحديث",
+        "زمن الشرطة"
+      ]
+    },
+    {
+      q:"هل محمود مصطفى مجرم؟",
+      correct:"غير صحيح",
+      options:["غير صحيح","نعم","جزئياً","غير معروف"]
+    },
+    {
+      q:"كم كان ميزانية محمود مصطفى؟",
+      correct:"3 مليون",
+      options:["3 مليون","1 مليون","5 مليون","10 مليون"]
+    }
+  ]
+},
+
+/* ===================== الحسابات ===================== */
+{
+  id:"accounts",
+  title:"الحسابات",
+  image:"images/image2.png",
+  questions:[
+    {
+      q:"كم عدد متابعين فهلوي في اليوتيوب؟",
+      correct:"132k",
+      options:["132k","100k","150k","80k"]
+    },
+    {
+      q:"كم عدد متابعين فهلوي في التيك توك؟",
+      correct:"5,000",
+      options:["5,000","10,000","3,000","15,000"]
+    },
+    {
+      q:"كم مقطع فهلوي نزله في اليوتيوب؟",
+      correct:"36",
+      options:["36","50","25","42"]
+    },
+    {
+      q:"كم عدد حسابات فهلوي في السوشيال ميديا؟",
+      correct:"7",
+      options:["7","5","10","3"]
+    }
+  ]
+}
+
+];
+
+
+
+/* ===================== GAME LOGIC ===================== */
+let currentQuestions=[],currentQ=0,score=0;
+let timeLeft=15,timerInterval,answered=false;
+
+const mainScreen=document.getElementById("mainScreen");
+const quizScreen=document.getElementById("quizScreen");
+const categoriesGrid=document.getElementById("categoriesGrid");
+const questionText=document.getElementById("questionText");
+const answersGrid=document.getElementById("answersGrid");
+const scoreEl=document.getElementById("score");
+const nextBtn=document.getElementById("nextBtn");
+const timer=document.getElementById("timer");
+const timeFill=document.getElementById("timeFill");
+
+function shuffle(arr){arr.sort(()=>Math.random()-0.5);}
+
+function renderCategories(){
+  categoriesGrid.innerHTML=categories.map(c=>`
+    <div class="category-card" onclick="startQuiz('${c.id}')">
+      <img src="${c.image}">
+      <div class="category-overlay">${c.title}</div>
+    </div>`).join("");
+}
+
+function startQuiz(id){
+  currentQuestions=categories.find(c=>c.id===id).questions;
+  currentQ=0;score=0;
+  mainScreen.style.display="none";
+  quizScreen.classList.add("active");
+  showQuestion();
+}
+
+function startTimer(){
+  timeLeft=15;
+  timer.textContent=timeLeft;
+  timeFill.style.width="100%";
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    timer.textContent=timeLeft;
+    timeFill.style.width=(timeLeft/15*100)+"%";
+    if(timeLeft<=0){clearInterval(timerInterval);lockAnswers();}
+  },1000);
+}
+
+function showQuestion(){
+  answered=false;
+  const q=currentQuestions[currentQ];
+  questionText.textContent=q.q;
+  scoreEl.textContent="النقاط: "+score;
+  answersGrid.innerHTML="";
+  answersGrid.className="answers show";
+  nextBtn.style.display="none";
+  startTimer();
+
+  let answers=[...q.options];
+  shuffle(answers);
+
+  answers.forEach(ans=>{
+    const btn=document.createElement("button");
+    btn.className="answer-btn";
+    btn.textContent=ans;
+    btn.onclick=()=>handleAnswer(btn,ans,q.correct);
+    answersGrid.appendChild(btn);
+  });
+}
+
+function handleAnswer(btn,ans,correct){
+  if(answered) return;
+  answered=true;
+  clearInterval(timerInterval);
+  document.querySelectorAll(".answer-btn").forEach(b=>b.disabled=true);
+
+  if(ans===correct){btn.classList.add("correct");score++;}
+  else{
+    btn.classList.add("wrong");
+    document.querySelectorAll(".answer-btn").forEach(b=>{
+      if(b.textContent===correct)b.classList.add("correct");
+    });
+  }
+  nextBtn.style.display="block";
+}
+
+function lockAnswers(){
+  if(answered) return;
+  answered=true;
+  document.querySelectorAll(".answer-btn").forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===currentQuestions[currentQ].correct)
+      b.classList.add("correct");
+  });
+  nextBtn.style.display="block";
+}
+
+function nextQuestion(){
+  answersGrid.className="answers hide";
+  setTimeout(()=>{
+    currentQ++;
+    if(currentQ>=currentQuestions.length){
+      alert("انتهت الأسئلة 🎉 نقاطك: "+score);
+      location.reload();
+    }else showQuestion();
+  },300);
+}
+
+renderCategories();
+</script>
+
+</body>
+</html>
