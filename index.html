@@ -15,202 +15,231 @@ body{
     linear-gradient(to bottom,rgba(0,0,0,.75),rgba(0,0,0,.75)),
     url("https://i.imgur.com/BkFw5gP.jpeg") center/cover fixed;
 }
-.top-logo{
-  position:fixed;
-  top:15px;
-  right:15px;
-  width:70px;
-  height:auto;
-  z-index:999;
-  opacity:0.95;
-}
-.made-with-love{
-  position:fixed;
-  bottom:10px;
-  left:50%;
-  transform:translateX(-50%);
-  font-size:14px;
-  color:#fff;
-  opacity:0.7;
-  pointer-events:none;
-  z-index:999;
-}
-
-/* ===== ANIMATIONS ===== */
-.fade-up-in{animation:fadeUpIn .5s ease forwards}
-.fade-up-out{animation:fadeUpOut .4s ease forwards}
-.slide-in{animation:slideIn .4s ease forwards}
-.slide-out{animation:slideOut .35s ease forwards}
-
-@keyframes fadeUpIn{
-  from{opacity:0;transform:translateY(40px)}
-  to{opacity:1;transform:translateY(0)}
-}
-@keyframes fadeUpOut{
-  from{opacity:1;transform:translateY(0)}
-  to{opacity:0;transform:translateY(-40px)}
-}
-@keyframes slideIn{
-  from{opacity:0;transform:translateY(30px)}
-  to{opacity:1;transform:translateY(0)}
-}
-@keyframes slideOut{
-  from{opacity:1}
-  to{opacity:0;transform:translateY(-20px)}
-}
-
-/* ===== SCREENS ===== */
 .screen{display:none}
 .screen.active{display:block}
 
-/* ===== TITLE ===== */
-.main-title{text-align:center;margin:60px 0 40px;font-size:48px;font-weight:900}
+.fade-in{animation:fadeIn .4s forwards}
+.slide-up{animation:slideUp .4s forwards}
+.slide-down{animation:slideDown .4s forwards}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+
+.main-title{font-size:48px;font-weight:900}
 .white{color:#fff}
 .red{color:#ff2b2b}
 
-/* ===== SETUP ===== */
-.setup{text-align:center;padding:60px 20px}
-.setup input{
-  padding:14px;width:80%;max-width:300px;
-  border-radius:12px;border:none;font-size:18px;margin:10px
-}
-.setup button{
-  padding:14px;width:80%;max-width:320px;
-  font-size:18px;border:none;border-radius:12px;
-  background:#22c55e;font-weight:bold;cursor:pointer
-}
+.top-logo{position:fixed;top:15px;right:15px;width:70px}
+.made-with-love{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);opacity:.7}
 
-/* ===== CATEGORIES ===== */
-.section{padding:40px 20px 100px;text-align:center}
-.section-title{font-size:28px;margin-bottom:30px}
+.setup{text-align:center;padding:80px 20px}
+.setup input,button{
+  padding:14px;
+  width:80%;
+  max-width:320px;
+  border-radius:12px;
+  border:none;
+  font-size:18px;
+  margin:10px
+}
+.setup button{background:#22c55e;font-weight:bold}
+
+.section{text-align:center;padding:60px 20px}
 
 .categories-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;max-width:1200px;margin:auto
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+  max-width:1000px;
+  margin:40px auto 0;
 }
+
 .category-card{
-  height:190px;border-radius:16px;overflow:hidden;
-  cursor:pointer;position:relative;
-  transition:.3s;box-shadow:0 0 25px #000;
-  border:3px solid transparent
+  aspect-ratio: 1 / 1;
+  border-radius:18px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.3s;
+  border:3px solid transparent;
+  position:relative;
 }
-.category-card.selected{
-  border-color:#22c55e;
-  box-shadow:0 0 25px #22c55e
-}
-.category-card:hover{transform:scale(1.05)}
+
+.category-card:hover{transform:scale(1.1)}
+.category-card.selected{border-color:#22c55e}
 .category-card img{width:100%;height:100%;object-fit:cover}
 .category-overlay{
   position:absolute;bottom:0;left:0;right:0;
-  padding:15px;
-  background:linear-gradient(to top,rgba(0,0,0,.85),transparent);
-  font-size:20px;font-weight:bold
+  padding:12px;
+  background:linear-gradient(to top,rgba(0,0,0,.8),transparent)
 }
 
 .continue-btn{
   margin-top:30px;
   padding:15px;
-  width:90%;max-width:400px;
-  font-size:20px;
+  width:90%;
+  max-width:400px;
   background:#ff2b2b;
-  border:none;border-radius:14px;
-  color:#fff;cursor:pointer
+  border:none;
+  border-radius:14px;
+  font-size:20px;
+  color:#fff
 }
 
-/* ===== QUIZ ===== */
-.game-screen{max-width:750px;margin:auto;padding:120px 20px;text-align:center}
+.game-screen{text-align:center;padding:120px 20px}
 .score{font-size:22px;margin-bottom:20px}
 
-.answer-btn{
-  width:100%;padding:15px;margin:10px 0;
-  font-size:18px;background:#1e1e1e;
-  border:2px solid #444;color:#fff;
-  border-radius:10px;cursor:pointer;
-  animation:slideIn .35s ease
-}
-
-.answer-btn.correct{
+.answer-box{
+  display:none;
+  padding:20px;
+  margin:25px 0;
+  border-radius:16px;
+  font-size:22px;
   background:linear-gradient(135deg,#16a34a,#22c55e)
 }
-.answer-btn.wrong{
-  background:linear-gradient(135deg,#7f1d1d,#dc2626)
-}
-.answer-btn:disabled{opacity:.85}
 
-.team-select{
-  display:none;
-  margin-top:25px;
-  animation:slideIn .4s ease
-}
-.team-btn{
+.reveal-btn,.next-btn{
+  padding:15px;
+  width:100%;
   border:none;
+  border-radius:14px;
+  font-size:20px;
+  cursor:pointer
+}
+.reveal-btn{background:#22c55e}
+.next-btn{background:#dc2626;color:#fff;display:none}
+
+.team-select{display:none;margin-top:20px}
+.team-btn{
   padding:14px;
   width:100%;
   margin:6px 0;
+  border:none;
   border-radius:12px;
   font-size:18px;
-  cursor:pointer;
   color:#fff;
+  cursor:pointer
 }
 .noone-btn{background:#64748b}
 
+/* ===== QUESTION AREA ===== */
+.question-box{
+  max-width:700px;
+  margin:0 auto 30px;
+  text-align:center;
+}
+
+#questionText{
+  font-size:28px;
+  margin-bottom:25px;
+  line-height:1.6;
+}
+
+/* ===== ANSWER BOX ===== */
+.answer-box{
+  max-width:720px;
+  margin:20px auto;
+  padding:22px;
+  border-radius:16px;
+  font-size:22px;
+  display:none;
+  animation:slideDown .4s ease forwards;
+}
+
+/* ===== TEAMS ===== */
+.team-select{
+  margin-top:25px;
+  text-align:center;
+  display:none;
+}
+
+.teams-row{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.team-btn{
+  min-width:160px;
+  padding:14px;
+  border-radius:14px;
+  font-size:18px;
+  border:none;
+  cursor:pointer;
+}
+
+/* ===== BUTTONS ===== */
+.reveal-btn{
+  margin:auto;
+  display:block;
+  max-width:320px;
+}
+
 .next-btn{
   display:none;
-  margin-top:20px;
-  padding:15px;width:100%;
-  font-size:18px;
-  background:#ff2b2b;
-  border:none;border-radius:10px;color:#fff
+  margin:35px auto 0;
 }
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideDown{
+  from{
+    opacity:0;
+    transform:translateY(-20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
 </style>
 </head>
 
 <body>
-<img src="images/logo.png" class="top-logo">
-<div class="made-with-love">
-  لا تنسونا بالدعاء للوالد بالشفاء 🤍
-</div>
 
-<!-- ===== SETUP ===== -->
-<div id="setupScreen" class="setup screen active fade-up-in">
-  <div class="main-title">
+<img src="images/logo.png" class="top-logo">
+<div class="made-with-love">لا تنسونا بالدعاء للوالد 🤍</div>
+
+<!-- SETUP -->
+<div id="setupScreen" class="setup screen active fade-in">
+  <h1 class="main-title">
     <span class="white">سين جيم</span>
     <span class="red"> فهلوي</span>
-  </div>
+  </h1>
   <input id="team1Input" placeholder="اسم الفريق الأول">
   <input id="team2Input" placeholder="اسم الفريق الثاني">
   <button onclick="goCategories()">ابدأ</button>
 </div>
 
-<!-- ===== CATEGORIES ===== -->
+<!-- CATEGORIES -->
 <div id="categoryScreen" class="section screen">
-  <h2 class="section-title">اختر الفئات</h2>
+  <h2>اختر الفئات</h2>
   <div class="categories-grid" id="categoriesGrid"></div>
   <button class="continue-btn" onclick="startQuiz()">متابعة</button>
 </div>
 
-<!-- ===== QUIZ ===== -->
+<!-- QUIZ -->
 <div id="quizScreen" class="game-screen screen">
   <div id="score" class="score"></div>
-  <h2 id="questionText" class="slide-in"></h2>
-  <div id="answersGrid"></div>
+  <h2 id="questionText" class="slide-up"></h2>
+
+  <div id="answerBox" class="answer-box slide-down"></div>
+
+  <button id="revealBtn" class="reveal-btn" onclick="revealAnswer()">إظهار الإجابة</button>
 
   <div id="teamSelect" class="team-select">
     <p>من جاوب صح؟</p>
     <button id="team1Btn" class="team-btn"></button>
     <button id="team2Btn" class="team-btn"></button>
-    <button class="team-btn noone-btn" onclick="givePoint(0)">لا أحد</button>
+    <button class="team-btn noone-btn" onclick="nextQuestion()">لا أحد</button>
   </div>
 
   <button id="nextBtn" class="next-btn" onclick="nextQuestion()">السؤال التالي</button>
 </div>
 
 <script>
-const categories = [
-
-/* ===================== عناب ===================== */
-{
+const categories=[{
   id:"anab",
   title:"عناب",
   image:"images/image1.jfif",
@@ -1064,33 +1093,23 @@ const categories = [
      options:["مصعب","فهد","عناب","زين"]}
   ]
 }
+  
+]; 
 
-];
 let team1="",team2="",score1=0,score2=0;
-let team1Color="",team2Color="";
-let selectedCategories=[],currentQuestions=[],currentQ=0,answered=false;
+let selectedCategories=[],questions=[],index=0;
 
-function randomColor(){
-  const colors=[
-    "linear-gradient(135deg,#3b82f6,#06b6d4)",
-    "linear-gradient(135deg,#f97316,#facc15)",
-    "linear-gradient(135deg,#a855f7,#ec4899)",
-    "linear-gradient(135deg,#22c55e,#4ade80)"
-  ];
-  return colors.splice(Math.floor(Math.random()*colors.length),1)[0];
+function randColor(){
+  const c=["#3b82f6","#f97316","#a855f7"];
+  return c[Math.floor(Math.random()*c.length)];
 }
 
 function goCategories(){
   team1=team1Input.value||"الفريق الأول";
   team2=team2Input.value||"الفريق الثاني";
-  team1Color=randomColor();
-  team2Color=randomColor();
-  setupScreen.classList.add("fade-up-out");
-  setTimeout(()=>{
-    setupScreen.classList.remove("active");
-    categoryScreen.classList.add("active","fade-up-in");
-    renderCategories();
-  },400);
+  setupScreen.classList.remove("active");
+  categoryScreen.classList.add("active","fade-in");
+  renderCategories();
 }
 
 function renderCategories(){
@@ -1102,100 +1121,56 @@ function renderCategories(){
 }
 
 function toggleCategory(id,el){
-  if(selectedCategories.includes(id)){
-    selectedCategories=selectedCategories.filter(x=>x!==id);
-    el.classList.remove("selected");
-  }else{
-    selectedCategories.push(id);
-    el.classList.add("selected");
-  }
+  el.classList.toggle("selected");
+  selectedCategories.includes(id)
+    ? selectedCategories=selectedCategories.filter(x=>x!==id)
+    : selectedCategories.push(id);
 }
 
 function startQuiz(){
-  if(selectedCategories.length === 0){
-    alert("⚠️ لازم تختار فئة واحدة على الأقل قبل المتابعة");
-    return;
-  }
-
-  currentQuestions=[];
+  if(!selectedCategories.length) return alert("اختر فئة");
+  questions=[];
   selectedCategories.forEach(id=>{
-    currentQuestions.push(...categories.find(c=>c.id===id).questions);
+    questions.push(...categories.find(c=>c.id===id).questions);
   });
-
-  currentQ=0;
-  categoryScreen.classList.add("fade-up-out");
-
-  setTimeout(()=>{
-    categoryScreen.classList.remove("active");
-    quizScreen.classList.add("active","fade-up-in");
-    showQuestion();
-  },400);
-}
-
-
-function updateScore(){
-  score.textContent=`${team1}: ${score1} | ${team2}: ${score2}`;
+  categoryScreen.classList.remove("active");
+  quizScreen.classList.add("active","fade-in");
+  index=0;
+  showQuestion();
 }
 
 function showQuestion(){
-  answered=false;
-  updateScore();
+  const q=questions[index];
+  questionText.textContent=q.q;
+  answerBox.style.display="none";
+  revealBtn.style.display="block";
   teamSelect.style.display="none";
   nextBtn.style.display="none";
-
-  // 🔧 إصلاح المشكلة
-  answersGrid.classList.remove("slide-out");
-
-  const q=currentQuestions[currentQ];
-  questionText.textContent=q.q;
-  answersGrid.innerHTML="";
-
-  q.options
-    .sort(()=>Math.random()-0.5)
-    .forEach(ans=>{
-      const b=document.createElement("button");
-      b.className="answer-btn";
-      b.textContent=ans;
-      b.onclick=()=>answer(b,ans,q.correct);
-      answersGrid.appendChild(b);
-    });
+  score.textContent=`${team1}: ${score1} | ${team2}: ${score2}`;
 }
 
-
-function answer(btn,ans,correct){
-  if(answered) return;
-  answered=true;
-  document.querySelectorAll(".answer-btn").forEach(b=>b.disabled=true);
-  btn.classList.add(ans===correct?"correct":"wrong");
+function revealAnswer(){
+  const q=questions[index];
+  answerBox.textContent="الإجابة الصحيحة: "+q.correct;
+  answerBox.style.display="block";
+  revealBtn.style.display="none";
 
   team1Btn.textContent=team1;
   team2Btn.textContent=team2;
-  team1Btn.style.background=team1Color;
-  team2Btn.style.background=team2Color;
-  team1Btn.onclick=()=>givePoint(1);
-  team2Btn.onclick=()=>givePoint(2);
+  team1Btn.style.background=randColor();
+  team2Btn.style.background=randColor();
+
+  team1Btn.onclick=()=>{score1++;nextQuestion()};
+  team2Btn.onclick=()=>{score2++;nextQuestion()};
+
   teamSelect.style.display="block";
 }
 
-function givePoint(t){
-  if(t===1) score1++;
-  if(t===2) score2++;
-  updateScore();
-  teamSelect.style.display="none";
-  nextBtn.style.display="block";
-}
-
 function nextQuestion(){
-  currentQ++;
-  if(currentQ>=currentQuestions.length){
-    alert("انتهت اللعبة 🎉");
-    location.reload();
-  }else{
-    answersGrid.classList.add("slide-out");
-    setTimeout(showQuestion,300);
-  }
+  index++;
+  if(index>=questions.length) return alert("خلصت الأسئلة 🎉");
+  showQuestion();
 }
 </script>
-
 </body>
 </html>
