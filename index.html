@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <title>سين جيم فهلوي</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 
 <style>
@@ -16,6 +15,15 @@ body{
     linear-gradient(to bottom,rgba(0,0,0,.75),rgba(0,0,0,.75)),
     url("https://i.imgur.com/BkFw5gP.jpeg") center/cover fixed;
 }
+.top-logo{
+  position:fixed;
+  top:15px;
+  right:15px;
+  width:70px;
+  height:auto;
+  z-index:999;
+  opacity:0.95;
+}
 .made-with-love{
   position:fixed;
   bottom:10px;
@@ -25,37 +33,71 @@ body{
   color:#fff;
   opacity:0.7;
   pointer-events:none;
+  z-index:999;
 }
 
-/* ===== TITLE ===== */
-.main-title{
-  text-align:center;
-  margin:60px 0 40px;
-  font-size:48px;
-  font-weight:900;
+/* ===== ANIMATIONS ===== */
+.fade-up-in{animation:fadeUpIn .5s ease forwards}
+.fade-up-out{animation:fadeUpOut .4s ease forwards}
+.slide-in{animation:slideIn .4s ease forwards}
+.slide-out{animation:slideOut .35s ease forwards}
+
+@keyframes fadeUpIn{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
 }
+@keyframes fadeUpOut{
+  from{opacity:1;transform:translateY(0)}
+  to{opacity:0;transform:translateY(-40px)}
+}
+@keyframes slideIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes slideOut{
+  from{opacity:1}
+  to{opacity:0;transform:translateY(-20px)}
+}
+
+/* ===== SCREENS ===== */
+.screen{display:none}
+.screen.active{display:block}
+
+/* ===== TITLE ===== */
+.main-title{text-align:center;margin:60px 0 40px;font-size:48px;font-weight:900}
 .white{color:#fff}
 .red{color:#ff2b2b}
 
+/* ===== SETUP ===== */
+.setup{text-align:center;padding:60px 20px}
+.setup input{
+  padding:14px;width:80%;max-width:300px;
+  border-radius:12px;border:none;font-size:18px;margin:10px
+}
+.setup button{
+  padding:14px;width:80%;max-width:320px;
+  font-size:18px;border:none;border-radius:12px;
+  background:#22c55e;font-weight:bold;cursor:pointer
+}
+
 /* ===== CATEGORIES ===== */
-.section{padding:40px 20px 100px}
-.section-title{text-align:center;font-size:28px;margin-bottom:40px}
+.section{padding:40px 20px 100px;text-align:center}
+.section-title{font-size:28px;margin-bottom:30px}
 
 .categories-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-  max-width:1200px;
-  margin:auto;
+  gap:20px;max-width:1200px;margin:auto
 }
 .category-card{
-  height:190px;
-  border-radius:16px;
-  overflow:hidden;
-  cursor:pointer;
-  position:relative;
-  transition:.3s;
-  box-shadow:0 0 25px #000;
+  height:190px;border-radius:16px;overflow:hidden;
+  cursor:pointer;position:relative;
+  transition:.3s;box-shadow:0 0 25px #000;
+  border:3px solid transparent
+}
+.category-card.selected{
+  border-color:#22c55e;
+  box-shadow:0 0 25px #22c55e
 }
 .category-card:hover{transform:scale(1.05)}
 .category-card img{width:100%;height:100%;object-fit:cover}
@@ -63,114 +105,108 @@ body{
   position:absolute;bottom:0;left:0;right:0;
   padding:15px;
   background:linear-gradient(to top,rgba(0,0,0,.85),transparent);
-  font-size:20px;font-weight:bold;
+  font-size:20px;font-weight:bold
+}
+
+.continue-btn{
+  margin-top:30px;
+  padding:15px;
+  width:90%;max-width:400px;
+  font-size:20px;
+  background:#ff2b2b;
+  border:none;border-radius:14px;
+  color:#fff;cursor:pointer
 }
 
 /* ===== QUIZ ===== */
-.game-screen{
-  display:none;
-  max-width:750px;
-  margin:auto;
-  padding:120px 20px;
-  text-align:center;
-}
-.game-screen.active{display:block}
-
-.timer{font-size:26px;margin-bottom:8px}
-
-/* ===== TIME BAR ===== */
-.time-bar{
-  width:100%;
-  height:10px;
-  background:#333;
-  border-radius:10px;
-  overflow:hidden;
-  margin-bottom:20px;
-}
-.time-fill{
-  height:100%;
-  width:100%;
-  background:#ff2b2b;
-  transition:width 1s linear;
-}
-
-.score{margin-bottom:20px}
-
-.answers.show{animation:slideUp .4s ease}
-.answers.hide{animation:fadeOut .3s ease}
+.game-screen{max-width:750px;margin:auto;padding:120px 20px;text-align:center}
+.score{font-size:22px;margin-bottom:20px}
 
 .answer-btn{
-  width:100%;
-  padding:15px;
-  margin:10px 0;
-  font-size:18px;
-  background:#1e1e1e;
-  border:2px solid #444;
-  color:#fff;
-  border-radius:10px;
-  cursor:pointer;
+  width:100%;padding:15px;margin:10px 0;
+  font-size:18px;background:#1e1e1e;
+  border:2px solid #444;color:#fff;
+  border-radius:10px;cursor:pointer;
+  animation:slideIn .35s ease
 }
-.answer-btn.correct{background:#0f5132;border-color:#198754}
-.answer-btn.wrong{background:#842029;border-color:#dc3545}
-.answer-btn:disabled{opacity:.85;cursor:not-allowed}
+
+.answer-btn.correct{
+  background:linear-gradient(135deg,#16a34a,#22c55e)
+}
+.answer-btn.wrong{
+  background:linear-gradient(135deg,#7f1d1d,#dc2626)
+}
+.answer-btn:disabled{opacity:.85}
+
+.team-select{
+  display:none;
+  margin-top:25px;
+  animation:slideIn .4s ease
+}
+.team-btn{
+  border:none;
+  padding:14px;
+  width:100%;
+  margin:6px 0;
+  border-radius:12px;
+  font-size:18px;
+  cursor:pointer;
+  color:#fff;
+}
+.noone-btn{background:#64748b}
 
 .next-btn{
   display:none;
   margin-top:20px;
-  padding:15px;
-  width:100%;
+  padding:15px;width:100%;
   font-size:18px;
   background:#ff2b2b;
-  border:none;
-  color:#fff;
-  border-radius:10px;
-  cursor:pointer;
-}
-
-@keyframes slideUp{
-  from{opacity:0;transform:translateY(30px)}
-  to{opacity:1;transform:translateY(0)}
-}
-@keyframes fadeOut{
-  from{opacity:1}
-  to{opacity:0}
+  border:none;border-radius:10px;color:#fff
 }
 </style>
 </head>
 
 <body>
+<img src="images/logo.png" class="top-logo">
+<div class="made-with-love">
+  لا تنسونا بالدعاء للوالد بالشفاء 🤍
+</div>
 
-  <div class="made-with-love">
-    لا تنسونا بالدعاء للوالد بالشفاء 🤍
-  </div>
-  
-<!-- ===== MAIN ===== -->
-<div id="mainScreen" class="section">
+<!-- ===== SETUP ===== -->
+<div id="setupScreen" class="setup screen active fade-up-in">
   <div class="main-title">
     <span class="white">سين جيم</span>
     <span class="red"> فهلوي</span>
   </div>
+  <input id="team1Input" placeholder="اسم الفريق الأول">
+  <input id="team2Input" placeholder="اسم الفريق الثاني">
+  <button onclick="goCategories()">ابدأ</button>
+</div>
 
-  <h2 class="section-title">اختر الفئة</h2>
+<!-- ===== CATEGORIES ===== -->
+<div id="categoryScreen" class="section screen">
+  <h2 class="section-title">اختر الفئات</h2>
   <div class="categories-grid" id="categoriesGrid"></div>
+  <button class="continue-btn" onclick="startQuiz()">متابعة</button>
 </div>
 
 <!-- ===== QUIZ ===== -->
-<div id="quizScreen" class="game-screen">
-  <div class="timer" id="timer">15</div>
+<div id="quizScreen" class="game-screen screen">
+  <div id="score" class="score"></div>
+  <h2 id="questionText" class="slide-in"></h2>
+  <div id="answersGrid"></div>
 
-  <div class="time-bar">
-    <div class="time-fill" id="timeFill"></div>
+  <div id="teamSelect" class="team-select">
+    <p>من جاوب صح؟</p>
+    <button id="team1Btn" class="team-btn"></button>
+    <button id="team2Btn" class="team-btn"></button>
+    <button class="team-btn noone-btn" onclick="givePoint(0)">لا أحد</button>
   </div>
 
-  <div class="score" id="score">النقاط: 0</div>
-  <h2 id="questionText"></h2>
-  <div id="answersGrid" class="answers"></div>
   <button id="nextBtn" class="next-btn" onclick="nextQuestion()">السؤال التالي</button>
 </div>
 
 <script>
-/* ===================== DATA ===================== */
 const categories = [
 
 /* ===================== عناب ===================== */
@@ -179,51 +215,136 @@ const categories = [
   title:"عناب",
   image:"images/image1.jfif",
   questions:[
-    {q:"من الأشخاص الذين ساعدوا عناب في خطة تزييف موته؟",
-     correct:"ابو كيان - فهد بن سعود - ابو سويقر - سول - مرتاح",
-     options:[
-      "ابو كيان - فهد بن سعود - ابو سويقر - سول - مرتاح",
-      "مصعب الحارثي - عقاب - فهد",
-      "سياف عبيد - كاظم مطر",
-      "المجهول - كلاش - غيث"
-     ]},
-    {q:"ما المدن التي احتلها عناب؟",correct:"ريسبكت كاملة",
-     options:["ريسبكت كاملة","بوليتو","ساندي شورز","لوس سانتوس فقط"]},
-    {q:"قبل سنتين تقريباً العصابات وين كانوا يجتمعون؟",correct:"في قصر البلس",
-     options:["في قصر البلس","في المطار","في بوليتو","في الجزيرة"]},
-    {q:"أين مقر حزب الجبل؟",correct:"قمة خاروش",
-     options:["قمة خاروش","قصر البلس","بوليتو","ساندي"]},
-    {q:"ماهي عقدة عناب من كافح؟",correct:"الار بي جي",
-     options:["الار بي جي","سي فور","القنص","القنبلة"]},
-    {q:"عناب كان وزيراً لأي وزارة؟",correct:"وزارة الدفاع",
-     options:["وزارة الدفاع","وزارة الداخلية","وزارة الصحة","وزارة العدل"]},
-    {q:"عناب احتل لوس سانتوس مع شخص من هو؟",correct:"مصعب الحارثي",
-     options:["مصعب الحارثي","فهد","عقاب","سياف عبيد"]},
-    {q:"أين دُفن عناب؟",correct:"في المجاري",
-     options:["في المجاري","في الصحراء","في الجبل","في البحر"]},
-    {q:"ما هي سيارة عناب؟",correct:"روز رايز",
-     options:["روز رايز","لامبورغيني","مرسيدس","بنتلي"]},
-    {q:"المجهول أعطى عناب هدية، ما هي؟",correct:"سيارة روز رايز",
-     options:["سيارة روز رايز","سلاح","فلوس","بيت"]},
-    {q:"ماهي الكلمة المشهورة لعناب؟",correct:"حبيب بابي",
-     options:["حبيب بابي","جاهزين","خلصنا","تمام"]},
-    {q:"أين كان عناب ورجاله محتجزين؟",correct:"في الجزيرة",
-     options:["في الجزيرة","في السجن","في بوليتو","في المطار"]},
-    {q:"من كان قاضي محكمة عناب وآمر في إعدامه؟",correct:"مصعب الحارثي",
-     options:["مصعب الحارثي","عقاب","فهد","سياف"]},
-    {q:"متى ظهر المجهول في بث فهلوي؟",correct:"6 أغسطس 2023",
-     options:["6 أغسطس 2023","1 يناير 2023","10 سبتمبر 2023","15 يوليو 2023"]},
-    {q:"متى كانت بداية البخاخات؟",correct:"17 سبتمبر 2023",
-     options:["17 سبتمبر 2023","1 أغسطس 2023","10 أكتوبر 2023","25 سبتمبر 2023"]},
-    {q:"أول عصابة أو حزب دخل إليه عناب؟",correct:"حزب الدعثة",
-     options:["حزب الدعثة","حزب الجبل","حزب المعارضة","حزب النهضة"]},
-    {q:"متى كانت أول مسكة لعناب قبل إعدامه؟",correct:"31 ديسمبر 2023",
-     options:["31 ديسمبر 2023","1 يناير 2024","20 ديسمبر 2023","15 ديسمبر 2023"]},
-    {q:"متى إعدام عناب؟",correct:"15 سبتمبر 2024",
-     options:["15 سبتمبر 2024","10 سبتمبر 2024","20 سبتمبر 2024","1 أكتوبر 2024"]},
-    {q:"كم مدرعة كانت ورا عناب لحظة إعدامه؟",correct:"واحدة",
-     options:["واحدة","اثنتين","ثلاث","ولا وحدة"]}
-  ]
+
+    /* ===== الأسئلة القديمة ===== */
+    {
+      q:"من الأشخاص الذين ساعدوا عناب في خطة تزييف موته؟",
+      correct:"ابو كيان - فهد بن سعود - ابو سويقر - سول - مرتاح",
+      options:[
+        "ابو كيان - فهد بن سعود - ابو سويقر - سول - مرتاح",
+        "مصعب الحارثي - عقاب - فهد",
+        "سياف عبيد - كاظم مطر",
+        "المجهول - كلاش - غيث"
+      ]
+    },
+    {
+      q:"ما المدن التي احتلها عناب؟",
+      correct:"ريسبكت كاملة",
+      options:["ريسبكت كاملة","بوليتو","ساندي شورز","لوس سانتوس فقط"]
+    },
+    {
+      q:"قبل سنتين تقريباً العصابات وين كانوا يجتمعون؟",
+      correct:"في قصر البلس",
+      options:["في قصر البلس","في المطار","في بوليتو","في الجزيرة"]
+    },
+    {
+      q:"أين مقر حزب الجبل؟",
+      correct:"قمة خاروش",
+      options:["قمة خاروش","قصر البلس","بوليتو","ساندي"]
+    },
+    {
+      q:"ماهي عقدة عناب من كافح؟",
+      correct:"الار بي جي",
+      options:["الار بي جي","سي فور","القنص","القنبلة"]
+    },
+    {
+      q:"عناب كان وزيراً لأي وزارة؟",
+      correct:"وزارة الدفاع",
+      options:["وزارة الدفاع","وزارة الداخلية","وزارة الصحة","وزارة العدل"]
+    },
+    {
+      q:"عناب احتل لوس سانتوس مع شخص من هو؟",
+      correct:"مصعب الحارثي",
+      options:["مصعب الحارثي","فهد","عقاب","سياف عبيد"]
+    },
+    {
+      q:"أين دُفن عناب؟",
+      correct:"في المجاري",
+      options:["في المجاري","في الصحراء","في الجبل","في البحر"]
+    },
+    {
+      q:"ما هي سيارة عناب؟",
+      correct:"روز رايز",
+      options:["روز رايز","لامبورغيني","مرسيدس","بنتلي"]
+    },
+    {
+      q:"المجهول أعطى عناب هدية، ما هي؟",
+      correct:"سيارة روز رايز",
+      options:["سيارة روز رايز","سلاح","فلوس","بيت"]
+    },
+    {
+      q:"ماهي الكلمة المشهورة لعناب؟",
+      correct:"حبيب بابي",
+      options:["حبيب بابي","استكشف","خلصانة","ياشيخ"]
+    },
+    {
+      q:"أين كان عناب ورجاله محتجزين؟",
+      correct:"في الجزيرة",
+      options:["في الجزيرة","في السجن","في بوليتو","في المطار"]
+    },
+    {
+      q:"من كان قاضي محكمة عناب وآمر في إعدامه؟",
+      correct:"مصعب الحارثي",
+      options:["مصعب الحارثي","عقاب","فهد","سياف"]
+    },
+    {
+      q:"متى إعدام عناب؟",
+      correct:"15 سبتمبر 2024",
+      options:["15 سبتمبر 2024","10 سبتمبر 2024","20 سبتمبر 2024","1 أكتوبر 2024"]
+    },
+
+    /* ===== الأسئلة الجديدة المضافة ===== */
+    {
+      q:"ماهو ألوان لبس حزب الجبل؟",
+      correct:"ابيض غامق و بني و أخضر",
+      options:[
+        "ابيض غامق و بني و أخضر",
+        "أسود و أحمر",
+        "أخضر فقط",
+        "أبيض و أسود"
+      ]
+    },
+    {
+      q:"هل عناب كان يرتدي القفازات؟",
+      correct:"صحيح",
+      options:["صحيح","غير صحيح","أحياناً",]
+    },
+    {
+      q:"هل عناب كان حاط وشم؟",
+      correct:"صحيح",
+      options:["صحيح","غير صحيح","مؤقت",]
+    },
+    {
+      q:"بأي موقع انمسك عناب؟",
+      correct:"مقر مصعب الحارثي",
+      options:[
+        "مقر مصعب الحارثي",
+        "قصر البلس",
+        "الجزيرة",
+        "المطار"
+      ]
+    },
+    {
+      q:"هل عناب كان لديه نووي؟",
+      correct:"غير صحيح",
+      options:["غير صحيح","صحيح","مخفي",]
+    },
+    {
+      q:"من كان يصنع المتفجرات لعناب؟",
+      correct:"البعبع",
+      options:["البعبع","كلاش","سول","عقاب"]
+    },
+    {
+      q:"هل كانت عصابة التريكستر مع عناب؟",
+      correct:"صحيح",
+      options:["صحيح","غير صحيح","فترة قصيرة",]
+    },
+    {
+      q:"هل كانت المافيا الروسية متواجده زمن عناب؟",
+      correct:"غير صحيح",
+      options:["غير صحيح","صحيح","جزئياً",]
+      }
+    ]
 },
 
 /* ===================== الأسئلة العامة ===================== */
@@ -284,6 +405,7 @@ const categories = [
   title:"فهلوي",
   image:"images/image3.png",
   questions:[
+
     {
       q:"قبل كم عام كان أول فيديو لفهلوي وكم عدد المشاهدات؟",
       correct:"قبل 4 سنوات، 72 ألف مشاهدة تقريباً",
@@ -294,6 +416,7 @@ const categories = [
         "قبل سنتين، 30 ألف مشاهدة"
       ]
     },
+
     {
       q:"أين كانت وظيفة فهلوي أول ما دخل ريسبكت؟",
       correct:"في الدجاج",
@@ -304,6 +427,7 @@ const categories = [
         "في الميكانيكي"
       ]
     },
+
     {
       q:"ما السيرفر الذي دخله فهلوي غير ريسبكت؟",
       correct:"gta5grand.com",
@@ -314,6 +438,7 @@ const categories = [
         "gtaworld.com"
       ]
     },
+
     {
       q:"ما ألوان أول شعار لفهلوي؟",
       correct:"ذهبي وأبيض",
@@ -324,6 +449,7 @@ const categories = [
         "أخضر وذهبي"
       ]
     },
+
     {
       q:"ما اللقب المشتهر لفهلوي؟",
       correct:"جدو فهلوي",
@@ -334,6 +460,7 @@ const categories = [
         "المعلم"
       ]
     },
+
     {
       q:"كم عمر فهلوي؟",
       correct:"100",
@@ -343,7 +470,64 @@ const categories = [
         "25",
         "40"
       ]
-    }
+    },
+
+    /* ===== إضافات جديدة ===== */
+
+    {
+      q:"وش أول شخصية اشتهر فيها فهلوي؟",
+      correct:"شعبولا الحكيم",
+      options:[
+        "شعبولا الحكيم",
+        "كاظم مطر",
+        "زين العطار",
+        "محمود مصطفى"
+      ]
+    },
+
+    {
+      q:"فهلوي اشتهر أكثر بمحتوى إيش؟",
+      correct:"التمثيل والقصص",
+      options:[
+        "التمثيل والقصص",
+        "القتال",
+        "السباقات",
+        "التجارة"
+      ]
+    },
+
+    {
+      q:"أي شخصية تعتبر أقدم شخصية لفهلوي؟",
+      correct:"شعبولا الحكيم",
+      options:[
+        "شعبولا الحكيم",
+        "فهلوي الاسكندراني",
+        "كاظم مطر",
+        "زين العطار"
+      ]
+    },
+
+    {
+      q:"فهلوي يعتمد في مقاطعه على؟",
+      correct:"القصة والأحداث",
+      options:[
+        "القصة والأحداث",
+        "القنص",
+        "التحديات",
+        "السباقات"
+      ]
+    },
+
+    {
+      q:"هل فهلوي معروف بتغيير الشخصيات؟",
+      correct:"نعم",
+      options:[
+        "نعم",
+        "لا",
+        "نادراً",
+        
+    ]
+      }
   ]
 },
 
@@ -353,6 +537,9 @@ const categories = [
   title:"كاظم مطر",
   image:"images/image4.jpg",
   questions:[
+
+    /* ===== الأسئلة القديمة ===== */
+
     {
       q:"من الذي أعدم كاظم مطر؟",
       correct:"الكبير أو مفرح برمحم",
@@ -363,6 +550,7 @@ const categories = [
         "فهد بن سعود"
       ]
     },
+
     {
       q:"من كان أخ كاظم مطر؟",
       correct:"فرعون",
@@ -373,6 +561,7 @@ const categories = [
         "دغش"
       ]
     },
+
     {
       q:"ما الاسم المستعار لكاظم مطر؟",
       correct:"عراب",
@@ -383,6 +572,7 @@ const categories = [
         "الزعيم"
       ]
     },
+
     {
       q:"من هو أب كاظم مطر؟",
       correct:"المنشاوي",
@@ -393,6 +583,7 @@ const categories = [
         "سياف عبيد"
       ]
     },
+
     {
       q:"ما اسم كاظم مطر الحقيقي؟",
       correct:"فريد المنشاوي",
@@ -403,6 +594,7 @@ const categories = [
         "خالد العمدة"
       ]
     },
+
     {
       q:"من الذي سرق ورث كاظم مطر؟",
       correct:"مفرح برمحم",
@@ -413,6 +605,7 @@ const categories = [
         "فهد"
       ]
     },
+
     {
       q:"متى تم إعدام عراب؟",
       correct:"الثلاثاء 21 أكتوبر",
@@ -421,6 +614,96 @@ const categories = [
         "الأحد 15 سبتمبر",
         "الجمعة 6 أغسطس",
         "السبت 10 نوفمبر"
+      ]
+    },
+
+    /* ===== إضافات جديدة ===== */
+
+    {
+      q:"إلى أي جهة كان ينتمي كاظم مطر؟",
+      correct:"العصابات",
+      options:[
+        "العصابات",
+        "الشرطة",
+        "الحكومة",
+        "المعارضة"
+      ]
+    },
+
+    {
+      q:"ما سبب العداء بين كاظم مطر ومفرح برمحم؟",
+      correct:"الورث والسلطة",
+      options:[
+        "الورث والسلطة",
+        "خلاف شخصي",
+        "خيانة",
+        "دين مالي"
+      ]
+    },
+
+    {
+      q:"وش كان أسلوب كاظم مطر في الحكم؟",
+      correct:"الترهيب",
+      options:[
+        "الترهيب",
+        "الدبلوماسية",
+        "العدل",
+        "التجاهل"
+      ]
+    },
+
+    {
+      q:"هل كان كاظم مطر محبوباً؟",
+      correct:"مخوف أكثر من محبوب",
+      options:[
+        "مخوف أكثر من محبوب",
+        "محبوب جداً",
+        "مكروه",
+        
+      ]
+    },
+
+    {
+      q:"من أكثر شخص خان كاظم مطر؟",
+      correct:"مفرح برمحم",
+      options:[
+        "مفرح برمحم",
+        "فرعون",
+        "المجهول",
+        "عقاب"
+      ]
+    },
+
+    {
+      q:"كيف كانت نهاية كاظم مطر؟",
+      correct:"إعدام",
+      options:[
+        "إعدام",
+        "هروب",
+        "سجن مؤبد",
+        "اختفاء"
+      ]
+    },
+
+    {
+      q:"هل كان كاظم مطر يثق بأحد؟",
+      correct:"لا",
+      options:[
+        "لا",
+        "نعم",
+        "أحياناً",
+        "فقط أخوه"
+      ]
+    },
+
+    {
+      q:"وش أكثر شي اشتهر فيه كاظم مطر؟",
+      correct:"القسوة",
+      options:[
+        "القسوة",
+        "الذكاء",
+        "الكرم",
+        "الهدوء"
       ]
     }
   ]
@@ -432,6 +715,9 @@ const categories = [
   title:"زين العطار",
   image:"images/image5.jfif",
   questions:[
+
+    /* ===== الأسئلة القديمة ===== */
+
     {
       q:"من هو نائب فارس ثروت في حزب المعارضة؟",
       correct:"أبو محمد (فتحي المنوفي)",
@@ -442,6 +728,7 @@ const categories = [
         "زين العطار"
       ]
     },
+
     {
       q:"سياف أعطى مهمة لزين العطار ما هي؟",
       correct:"حزب المعارضة لمعارضة كافح",
@@ -452,6 +739,7 @@ const categories = [
         "سرقة البنك"
       ]
     },
+
     {
       q:"من الذي عالج زين العطار من الانفصام؟",
       correct:"سيف عبيد",
@@ -462,6 +750,7 @@ const categories = [
         "أبو محمد"
       ]
     },
+
     {
       q:"من الشخص الذي أعطى زين العطار مهمة حزب المعارضة؟",
       correct:"سياف عبيد",
@@ -470,6 +759,96 @@ const categories = [
         "المجهول",
         "فارس ثروت",
         "محمد السودري"
+      ]
+    },
+
+    /* ===== إضافات جديدة ===== */
+
+    {
+      q:"إلى أي حزب ينتمي زين العطار؟",
+      correct:"حزب المعارضة",
+      options:[
+        "حزب المعارضة",
+        "حزب الجبل",
+        "حزب الدعثة",
+        "حزب كافح"
+      ]
+    },
+
+    {
+      q:"من كان القائد الأعلى لحزب المعارضة؟",
+      correct:"فارس ثروت",
+      options:[
+        "فارس ثروت",
+        "سياف عبيد",
+        "أبو محمد",
+        "محمد السودري"
+      ]
+    },
+
+    {
+      q:"ما سبب معاناة زين العطار النفسية؟",
+      correct:"الانفصام",
+      options:[
+        "الانفصام",
+        "الإدمان",
+        "فقدان الذاكرة",
+        "الصدمة"
+      ]
+    },
+
+    {
+      q:"هل كان زين العطار أداة تنفيذ أم صاحب قرار؟",
+      correct:"أداة تنفيذ",
+      options:[
+        "أداة تنفيذ",
+        "صاحب قرار",
+        "الاثنين معاً",
+        
+      ]
+    },
+
+    {
+      q:"مين أكثر شخص كان يأثر على قرارات زين؟",
+      correct:"سياف عبيد",
+      options:[
+        "سياف عبيد",
+        "فارس ثروت",
+        "أبو محمد",
+        "المجهول"
+      ]
+    },
+
+    {
+      q:"هل زين العطار كان مؤمن بمبادئ الحزب؟",
+      correct:"جزئياً",
+      options:[
+        "جزئياً",
+        "نعم",
+        "لا",
+        "إجباراً"
+      ]
+    },
+
+    {
+      q:"وش كان دور زين العطار الأساسي؟",
+      correct:"تنفيذ المهام",
+      options:[
+        "تنفيذ المهام",
+        "التخطيط",
+        "التفاوض",
+        "الإدارة"
+      ]
+    },
+
+    {
+      q:"هل كان زين العطار مستقراً نفسياً؟",
+      correct:"لا",
+      options:[
+        "لا",
+        "نعم",
+        "أحياناً",
+        
       ]
     }
   ]
@@ -504,7 +883,7 @@ const categories = [
     {
       q:"هل فهلوي غدر في الشرطة؟",
       correct:"نعم",
-      options:["نعم","لا","لم يثبت","غير معروف"]
+      options:["نعم","لا","لم يثبت",]
     },
     {
       q:"فهلوي كان يسوي مهمة أندر كفر من كان رئيسه؟",
@@ -548,7 +927,7 @@ const categories = [
     {
       q:"هل محمود مصطفى مجرم؟",
       correct:"غير صحيح",
-      options:["غير صحيح","نعم","جزئياً","غير معروف"]
+      options:["غير صحيح","نعم","جزئياً",]
     },
     {
       q:"كم كان ميزانية محمود مصطفى؟",
@@ -564,139 +943,258 @@ const categories = [
   title:"الحسابات",
   image:"images/image2.png",
   questions:[
-    {
-      q:"كم عدد متابعين فهلوي في اليوتيوب؟",
-      correct:"132k",
-      options:["132k","100k","150k","80k"]
-    },
-    {
-      q:"كم عدد متابعين فهلوي في التيك توك؟",
-      correct:"5,000",
-      options:["5,000","10,000","3,000","15,000"]
-    },
-    {
-      q:"كم مقطع فهلوي نزله في اليوتيوب؟",
-      correct:"36",
-      options:["36","50","25","42"]
-    },
-    {
-      q:"كم عدد حسابات فهلوي في السوشيال ميديا؟",
-      correct:"7",
-      options:["7","5","10","3"]
-    }
+    {q:"كم عدد متابعين فهلوي في اليوتيوب؟",correct:"132k",
+     options:["132k","100k","150k","80k"]},
+
+    {q:"كم عدد متابعين فهلوي في التيك توك؟",correct:"5,000",
+     options:["5,000","10,000","3,000","15,000"]},
+
+    {q:"كم مقطع فهلوي نزله في اليوتيوب؟",correct:"36",
+     options:["36","50","25","42"]},
+
+    {q:"كم عدد حسابات فهلوي في السوشيال ميديا؟",correct:"8",
+     options:["8","5","10","3"]},
+
+    {q:"متى فهلوي أنشأ حسابه في الفيسبوك؟",correct:"18 نوفمبر 2013",
+     options:["18 نوفمبر 2013","1 يناير 2014","10 أكتوبر 2012","5 مايو 2015"]},
+
+    {q:"كم عدد الفيديوهات اللي نزلها فهلوي في التيك توك؟",correct:"0",
+     options:["0","5","10","20"]},
+
+    {q:"تاريخ أول منشور لفهلوي في الفيسبوك؟",correct:" 13 اغسطس 2022",
+     options:[" 13 اغسطس 2022","18 نوفمبر 2013","10 مارس 2015","1 يناير 2014"]},
+
+    {q:"كم عدد أعضاء مجتمع فهلوي في تويتر؟",correct:"1.7k",
+     options:["1.7k","500","3k","10k"]},
+
+    {q:"هل فهلوي موثق حسابه في تويتر؟",correct:"صحيح",
+     options:["صحيح","غير صحيح","قيد التوثيق",]},
+
+    {q:"كم عدد متابعين فهلوي في الفيسبوك؟",correct:"132",
+     options:["132","500","1k","10k"]},
+
+    {q:"متى كانت آخر تغريدة لفهلوي في مجتمعه؟",correct:"15 يوليو",
+     options:["15 يوليو","1 أغسطس","10 يونيو","20 مايو"]},
+
+    {q:"عن ايش كانت آخر تغريدة لفهلوي في مجتمعه؟",correct:"إعلان عن بث اليوم",
+     options:["إعلان عن بث اليوم","إعلان مسابقة","خبر شخصي","إعلان سيرفر"]},
+
+    {q:"كم عدد لايكات آخر تغريدة لفهلوي في مجتمعه؟",correct:"532",
+     options:["532","200","1k","50"]},
+
+    {q:"كم عدد ريتويتات آخر تغريدة لفهلوي في مجتمعه؟",correct:"23",
+     options:["23","5","50","100"]},
+
+    {q:"كم عدد مشاهدات فهلوي في اليوتيوب في جميع المناطق؟",correct:"2,291,421",
+     options:["2,291,421","1,000,000","500,000","3,000,000"]},
+
+    {q:"كم عدد رومات سيرفر فهلوي في الديسكورد؟",correct:"41",
+     options:["41","30","20","50"]},
+
+    {q:"كم عدد اللي يتابعهم فهلوي في التيك توك؟",correct:"0",
+     options:["0","5","10","20"]},
+
+    {q:"كم عدد الرومات الصوتية في سيرفر فهلوي في الديسكورد؟",correct:"7",
+     options:["7","5","10","3"]},
+
+    {q:"كم عدد الرومات الكتابية في سيرفر فهلوي في الديسكورد؟",correct:"33",
+     options:["33","20","40","25"]},
+
+    {q:"كم عدد رتب المتجر في سيرفر فهلوي في الديسكورد؟",correct:"25",
+     options:["25","10","30","15"]},
+
+    {q:"متى فهلوي أنشأ حساب اليوتيوب؟",correct:"2020",
+     options:["2020","2018","2019","2021"]},
+
+    {q:"فيديو زين العطار وبداية المشاكل كم جاب مشاهدة؟",correct:"10k",
+     options:["10k","5k","20k","50k"]},
+
+    {q:"فيديو انفصام زين كم جاب مشاهدة؟",correct:"7.9k تقريباً",
+     options:["7.9k تقريباً","5k","10k","20k"]},
+
+    {q:"فيديو نهاية عناب كم جاب مشاهدة؟",correct:"297k تقريباً",
+     options:["297k تقريباً","150k","500k","1M"]},
+
+    {q:"فيديو التجهيز للحرب لمواجهة كافح كم جاب مشاهدة؟",correct:"69k تقريباً",
+     options:["69k تقريباً","30k","100k","200k"]},
+
+    {q:"ايش هو ثاني أكثر فيديو جاب مشاهدة؟",correct:"خطة موت عناب",
+     options:["خطة موت عناب","نهاية عناب","انفصام زين","بداية المشاكل"]},
+
+    {q:"كم مدة فيديو نهاية عناب؟",correct:"1:26:09",
+     options:["1:26:09","45:00","30:15","2:00:00"]},
+
+    {q:"كم مدة فيديو خطة موت عناب؟",correct:"38:42",
+     options:["38:42","25:00","1:00:00","15:30"]},
+
+    {q:"كم مدة فيديو تجهيز جيش عناب لمحاربة كافح؟",correct:"23:57",
+     options:["23:57","15:00","30:00","40:00"]},
+
+    {q:"ما أقدم فيديو في قناة فهلوي؟",correct:"شرح دخول مدينة ريسبكت",
+     options:["شرح دخول مدينة ريسبكت","شرح وظيفة الدجاج","بداية عناب","أول بث"]},
+
+    {q:"ما ثاني أقدم فيديو في قناة فهلوي؟",correct:"شرح وظيفة الدجاج في مدينة ريسبكت",
+     options:["شرح وظيفة الدجاج في مدينة ريسبكت","شرح دخول المدينة","بداية العصابات","أول مهمة"]},
+
+    {q:"كم عدد لايكات فيديو نهاية عناب؟",correct:"14k",
+     options:["14k","10k","20k","5k"]},
+
+    {q:"كم عدد لايكات فيديو تقفيل ملف الدعثة واستلام هدية من المجهول؟",correct:"5.9k تقريباً",
+     options:["5.9k تقريباً","3k","10k","1k"]},
+
+    {q:"كم عدد لايكات فيديو تسليم عصابة 911؟",correct:"6.9k تقريباً",
+     options:["6.9k تقريباً","4k","10k","2k"]},
+
+    {q:"كم عدد اللي يتابعهم فهلوي في تويتر؟",correct:"55",
+     options:["55","100","20","0"]},
+
+    {q:"ما هو المنشور المثبت في تويتر؟",
+     correct:"التبريك لدربحة عند فوزه بجائزة أفضل ستريمر",
+     options:[
+       "التبريك لدربحة عند فوزه بجائزة أفضل ستريمر",
+       "إعلان بث",
+       "خبر شخصي",
+       "مسابقة"
+     ]},
+
+    {q:"كم عدد لايكات تغريدة التبريك لدربحة؟",correct:"2k تقريباً",
+     options:["2k تقريباً","500","5k","10k"]},
+
+    {q:"في تغريدة التبريك لدربحة، فهلوي حاط صورة مين؟",correct:"مصعب",
+     options:["مصعب","فهد","عناب","زين"]}
   ]
 }
 
 ];
+let team1="",team2="",score1=0,score2=0;
+let team1Color="",team2Color="";
+let selectedCategories=[],currentQuestions=[],currentQ=0,answered=false;
 
+function randomColor(){
+  const colors=[
+    "linear-gradient(135deg,#3b82f6,#06b6d4)",
+    "linear-gradient(135deg,#f97316,#facc15)",
+    "linear-gradient(135deg,#a855f7,#ec4899)",
+    "linear-gradient(135deg,#22c55e,#4ade80)"
+  ];
+  return colors.splice(Math.floor(Math.random()*colors.length),1)[0];
+}
 
-
-/* ===================== GAME LOGIC ===================== */
-let currentQuestions=[],currentQ=0,score=0;
-let timeLeft=15,timerInterval,answered=false;
-
-const mainScreen=document.getElementById("mainScreen");
-const quizScreen=document.getElementById("quizScreen");
-const categoriesGrid=document.getElementById("categoriesGrid");
-const questionText=document.getElementById("questionText");
-const answersGrid=document.getElementById("answersGrid");
-const scoreEl=document.getElementById("score");
-const nextBtn=document.getElementById("nextBtn");
-const timer=document.getElementById("timer");
-const timeFill=document.getElementById("timeFill");
-
-function shuffle(arr){arr.sort(()=>Math.random()-0.5);}
+function goCategories(){
+  team1=team1Input.value||"الفريق الأول";
+  team2=team2Input.value||"الفريق الثاني";
+  team1Color=randomColor();
+  team2Color=randomColor();
+  setupScreen.classList.add("fade-up-out");
+  setTimeout(()=>{
+    setupScreen.classList.remove("active");
+    categoryScreen.classList.add("active","fade-up-in");
+    renderCategories();
+  },400);
+}
 
 function renderCategories(){
   categoriesGrid.innerHTML=categories.map(c=>`
-    <div class="category-card" onclick="startQuiz('${c.id}')">
+    <div class="category-card" onclick="toggleCategory('${c.id}',this)">
       <img src="${c.image}">
       <div class="category-overlay">${c.title}</div>
     </div>`).join("");
 }
 
-function startQuiz(id){
-  currentQuestions=categories.find(c=>c.id===id).questions;
-  currentQ=0;score=0;
-  mainScreen.style.display="none";
-  quizScreen.classList.add("active");
-  showQuestion();
+function toggleCategory(id,el){
+  if(selectedCategories.includes(id)){
+    selectedCategories=selectedCategories.filter(x=>x!==id);
+    el.classList.remove("selected");
+  }else{
+    selectedCategories.push(id);
+    el.classList.add("selected");
+  }
 }
 
-function startTimer(){
-  timeLeft=15;
-  timer.textContent=timeLeft;
-  timeFill.style.width="100%";
-  clearInterval(timerInterval);
-  timerInterval=setInterval(()=>{
-    timeLeft--;
-    timer.textContent=timeLeft;
-    timeFill.style.width=(timeLeft/15*100)+"%";
-    if(timeLeft<=0){clearInterval(timerInterval);lockAnswers();}
-  },1000);
+function startQuiz(){
+  if(selectedCategories.length === 0){
+    alert("⚠️ لازم تختار فئة واحدة على الأقل قبل المتابعة");
+    return;
+  }
+
+  currentQuestions=[];
+  selectedCategories.forEach(id=>{
+    currentQuestions.push(...categories.find(c=>c.id===id).questions);
+  });
+
+  currentQ=0;
+  categoryScreen.classList.add("fade-up-out");
+
+  setTimeout(()=>{
+    categoryScreen.classList.remove("active");
+    quizScreen.classList.add("active","fade-up-in");
+    showQuestion();
+  },400);
+}
+
+
+function updateScore(){
+  score.textContent=`${team1}: ${score1} | ${team2}: ${score2}`;
 }
 
 function showQuestion(){
   answered=false;
+  updateScore();
+  teamSelect.style.display="none";
+  nextBtn.style.display="none";
+
+  // 🔧 إصلاح المشكلة
+  answersGrid.classList.remove("slide-out");
+
   const q=currentQuestions[currentQ];
   questionText.textContent=q.q;
-  scoreEl.textContent="النقاط: "+score;
   answersGrid.innerHTML="";
-  answersGrid.className="answers show";
-  nextBtn.style.display="none";
-  startTimer();
 
-  let answers=[...q.options];
-  shuffle(answers);
-
-  answers.forEach(ans=>{
-    const btn=document.createElement("button");
-    btn.className="answer-btn";
-    btn.textContent=ans;
-    btn.onclick=()=>handleAnswer(btn,ans,q.correct);
-    answersGrid.appendChild(btn);
-  });
-}
-
-function handleAnswer(btn,ans,correct){
-  if(answered) return;
-  answered=true;
-  clearInterval(timerInterval);
-  document.querySelectorAll(".answer-btn").forEach(b=>b.disabled=true);
-
-  if(ans===correct){btn.classList.add("correct");score++;}
-  else{
-    btn.classList.add("wrong");
-    document.querySelectorAll(".answer-btn").forEach(b=>{
-      if(b.textContent===correct)b.classList.add("correct");
+  q.options
+    .sort(()=>Math.random()-0.5)
+    .forEach(ans=>{
+      const b=document.createElement("button");
+      b.className="answer-btn";
+      b.textContent=ans;
+      b.onclick=()=>answer(b,ans,q.correct);
+      answersGrid.appendChild(b);
     });
-  }
-  nextBtn.style.display="block";
 }
 
-function lockAnswers(){
+
+function answer(btn,ans,correct){
   if(answered) return;
   answered=true;
-  document.querySelectorAll(".answer-btn").forEach(b=>{
-    b.disabled=true;
-    if(b.textContent===currentQuestions[currentQ].correct)
-      b.classList.add("correct");
-  });
+  document.querySelectorAll(".answer-btn").forEach(b=>b.disabled=true);
+  btn.classList.add(ans===correct?"correct":"wrong");
+
+  team1Btn.textContent=team1;
+  team2Btn.textContent=team2;
+  team1Btn.style.background=team1Color;
+  team2Btn.style.background=team2Color;
+  team1Btn.onclick=()=>givePoint(1);
+  team2Btn.onclick=()=>givePoint(2);
+  teamSelect.style.display="block";
+}
+
+function givePoint(t){
+  if(t===1) score1++;
+  if(t===2) score2++;
+  updateScore();
+  teamSelect.style.display="none";
   nextBtn.style.display="block";
 }
 
 function nextQuestion(){
-  answersGrid.className="answers hide";
-  setTimeout(()=>{
-    currentQ++;
-    if(currentQ>=currentQuestions.length){
-      alert("انتهت الأسئلة 🎉 نقاطك: "+score);
-      location.reload();
-    }else showQuestion();
-  },300);
+  currentQ++;
+  if(currentQ>=currentQuestions.length){
+    alert("انتهت اللعبة 🎉");
+    location.reload();
+  }else{
+    answersGrid.classList.add("slide-out");
+    setTimeout(showQuestion,300);
+  }
 }
-
-renderCategories();
 </script>
 
 </body>
